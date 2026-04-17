@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gift Certificate — Dr. Chupeta</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #1a1a1a;
+    font-family: 'Raleway', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 20px 50px;
+    gap: 30px;
+  }
+
+  h1 {
+    color: #c9a84c;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 22px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+
+  /* ── EDITOR PANEL ── */
+  .editor {
+    background: #252525;
+    border: 0.5px solid #c9a84c44;
+    border-radius: 12px;
+    padding: 24px 28px;
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #c9a84c;
+    font-weight: 400;
+    opacity: 0.8;
+  }
+
+  input[type="text"] {
+    background: #1a1a1a;
+    border: 0.5px solid #c9a84c55;
+    border-radius: 6px;
+    color: #f0e8d0;
+    font-family: 'Raleway', sans-serif;
+    font-size: 15px;
+    padding: 10px 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  input[type="text"]:focus {
+    border-color: #c9a84c;
+  }
+
+  input[type="text"]::placeholder {
+    color: #555;
+  }
+
+  .btn-download {
+    background: linear-gradient(135deg, #c9a84c, #f0d080, #c9a84c);
+    background-size: 200% 200%;
+    color: #1a1a1a;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 24px;
+    font-family: 'Raleway', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+
+  .btn-download:hover { opacity: 0.9; transform: translateY(-1px); }
+  .btn-download:active { transform: translateY(0); }
+
+  /* ── CERTIFICATE ── */
+  .cert-wrap {
+    width: 100%;
+    max-width: 500px;
+  }
+
+  #certificate {
+    width: 700px;
+    height: 990px;
+    position: relative;
+    background: #1e1e1e;
+    overflow: hidden;
+    transform-origin: top left;
+  }
+
+  .cert-scale-wrap {
+    width: 100%;
+    max-width: 500px;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid #c9a84c44;
+  }
+
+  /* textured bg */
+  #certificate::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(201,168,76,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(201,168,76,0.06) 0%, transparent 50%);
+    z-index: 0;
+  }
+
+  /* botanical watermark */
+  .cert-botanical {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.06;
+    pointer-events: none;
+  }
+
+  /* outer border frame */
+  .cert-frame-outer {
+    position: absolute;
+    inset: 22px;
+    border: 1px solid #c9a84c;
+    border-radius: 4px;
+    z-index: 1;
+  }
+
+  .cert-frame-inner {
+    position: absolute;
+    inset: 30px;
+    border: 0.5px solid #c9a84c55;
+    border-radius: 3px;
+    z-index: 1;
+  }
+
+  /* corner ornaments */
+  .corner {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    z-index: 2;
+  }
+  .corner svg { width: 100%; height: 100%; }
+  .corner.tl { top: 14px; left: 14px; }
+  .corner.tr { top: 14px; right: 14px; transform: scaleX(-1); }
+  .corner.bl { bottom: 14px; left: 14px; transform: scaleY(-1); }
+  .corner.br { bottom: 14px; right: 14px; transform: scale(-1); }
+
+  /* content above z-index */
+  .cert-content {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 55px 60px 45px;
+  }
+
+  /* logo area */
+  .cert-logo-box {
+    border: 1.5px solid #c9a84c;
+    padding: 12px 26px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    margin-bottom: 32px;
+  }
+
+  .logo-letters {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    color: #c9a84c;
+    line-height: 1;
+    letter-spacing: 2px;
+  }
+
+  .logo-name {
+    font-family: 'Raleway', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: #c9a84c;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  .logo-sub {
+    font-family: 'Raleway', sans-serif;
+    font-size: 9px;
+    font-weight: 300;
+    color: #c9a84c88;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  /* tagline */
+  .cert-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 28px;
+    color: #d4c4a0;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+    text-align: center;
+  }
+
+  /* divider */
+  .cert-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 28px;
+  }
+
+  .cert-divider-line {
+    flex: 1;
+    height: 0.5px;
+    background: linear-gradient(to right, transparent, #c9a84c, transparent);
+  }
+
+  .cert-divider-gem {
+    color: #c9a84c;
+    font-size: 12px;
+    letter-spacing: 6px;
+    opacity: 0.7;
+  }
+
+  /* GIFT CERTIFICATE big text */
+  .cert-title-gift {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 72px;
+    color: #c9a84c;
+    letter-spacing: 12px;
+    text-transform: uppercase;
+    line-height: 0.95;
+    text-align: center;
+    text-shadow: 0 0 40px rgba(201,168,76,0.3);
+  }
+
+  .cert-title-certificate {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 72px;
+    color: #c9a84c;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    line-height: 0.95;
+    text-align: center;
+    text-shadow: 0 0 40px rgba(201,168,76,0.3);
+    margin-bottom: 16px;
+  }
+
+  /* recipient name */
+  .cert-recipient-label {
+    font-family: 'Raleway', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #c9a84c88;
+    margin-bottom: 4px;
+  }
+
+  .cert-recipient-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 42px;
+    font-weight: 300;
+    color: #f0e8d0;
+    letter-spacing: 2px;
+    text-align: center;
+    min-height: 52px;
+    line-height: 1.1;
+  }
+
+  .cert-divider-slim {
+    width: 100%;
+    height: 0.5px;
+    background: linear-gradient(to right, transparent, #c9a84c66, transparent);
+    margin: 22px 0;
+  }
+
+  /* service/amount */
+  .cert-service-label {
+    font-family: 'Raleway', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #c9a84c88;
+    margin-bottom: 6px;
+    align-self: flex-start;
+  }
+
+  .cert-amount-row {
+    width: 100%;
+    border-top: 0.5px solid #c9a84c55;
+    border-bottom: 0.5px solid #c9a84c55;
+    padding: 12px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 22px;
+  }
+
+  .cert-amount {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 50px;
+    font-weight: 300;
+    color: #c9a84c;
+    letter-spacing: 2px;
+    text-align: center;
+    min-height: 60px;
+    line-height: 1;
+  }
+
+  /* validity */
+  .cert-validity-label {
+    font-family: 'Raleway', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #c4bba8;
+    font-weight: 300;
+    text-align: center;
+    margin-bottom: 4px;
+  }
+
+  .cert-validity-row {
+    width: 80%;
+    border-top: 0.5px solid #c9a84c55;
+    border-bottom: 0.5px solid #c9a84c55;
+    padding: 8px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+  }
+
+  .cert-date {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 34px;
+    font-weight: 300;
+    color: #f0e8d0;
+    letter-spacing: 3px;
+    text-align: center;
+    min-height: 42px;
+    line-height: 1;
+  }
+
+  /* contacts */
+  .cert-contacts {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .cert-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Raleway', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #c4bba8;
+  }
+
+  .cert-contact-icon {
+    width: 14px;
+    height: 14px;
+    opacity: 0.6;
+  }
+</style>
+</head>
+<body>
+
+<h1>Certificate Editor</h1>
+
+<!-- EDITOR -->
+<div class="editor">
+  <div class="field-group">
+    <label>Кому (ім'я в давальному відмінку)</label>
+    <input type="text" id="inp-name" placeholder="Тетяні" value="Тетяні">
+  </div>
+  <div class="field-group">
+    <label>На послугу / суму</label>
+    <input type="text" id="inp-amount" placeholder="2 000 грн" value="2 000 грн">
+  </div>
+  <div class="field-group">
+    <label>Дата видачі</label>
+    <input type="text" id="inp-date" placeholder="12.02.2025" value="12.02.2025">
+  </div>
+  <button class="btn-download" onclick="downloadCert()">⬇ Завантажити PNG</button>
+</div>
+
+<!-- CERTIFICATE PREVIEW -->
+<div class="cert-wrap">
+  <div class="cert-scale-wrap" id="scale-wrap">
+    <div id="certificate">
+
+      <!-- Botanical SVG background -->
+      <svg class="cert-botanical" viewBox="0 0 700 990" xmlns="http://www.w3.org/2000/svg">
+        <g fill="none" stroke="#c9a84c" stroke-width="0.8" opacity="1">
+          <!-- Left branch -->
+          <path d="M 80 900 Q 100 750 140 600 Q 160 500 200 400"/>
+          <path d="M 140 600 Q 90 560 60 510"/>
+          <path d="M 160 540 Q 110 510 85 465"/>
+          <path d="M 175 490 Q 130 480 110 440"/>
+          <path d="M 200 400 Q 155 380 140 340"/>
+          <path d="M 155 350 Q 120 345 110 310"/>
+          <ellipse cx="65" cy="506" rx="22" ry="10" transform="rotate(-30 65 506)"/>
+          <ellipse cx="90" cy="460" rx="18" ry="8" transform="rotate(-25 90 460)"/>
+          <ellipse cx="115" cy="337" rx="18" ry="8" transform="rotate(-20 115 337)"/>
+          <!-- Right branch -->
+          <path d="M 620 900 Q 600 750 560 600 Q 540 500 500 400"/>
+          <path d="M 560 600 Q 610 560 640 510"/>
+          <path d="M 540 540 Q 590 510 615 465"/>
+          <path d="M 525 490 Q 570 480 590 440"/>
+          <path d="M 500 400 Q 545 380 560 340"/>
+          <path d="M 545 350 Q 580 345 590 310"/>
+          <ellipse cx="635" cy="506" rx="22" ry="10" transform="rotate(30 635 506)"/>
+          <ellipse cx="610" cy="460" rx="18" ry="8" transform="rotate(25 610 460)"/>
+          <ellipse cx="585" cy="337" rx="18" ry="8" transform="rotate(20 585 337)"/>
+          <!-- Top leaves -->
+          <path d="M 350 50 Q 330 100 310 140"/>
+          <path d="M 350 50 Q 370 100 390 140"/>
+          <ellipse cx="305" cy="145" rx="18" ry="8" transform="rotate(-40 305 145)"/>
+          <ellipse cx="395" cy="145" rx="18" ry="8" transform="rotate(40 395 145)"/>
+        </g>
+      </svg>
+
+      <div class="cert-frame-outer"></div>
+      <div class="cert-frame-inner"></div>
+
+      <!-- Corner ornaments -->
+      <div class="corner tl">
+        <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 26 L2 2 L26 2" stroke="#c9a84c" stroke-width="1.5"/>
+          <path d="M2 14 Q8 8 14 2" stroke="#c9a84c" stroke-width="0.5" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="corner tr">
+        <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 26 L2 2 L26 2" stroke="#c9a84c" stroke-width="1.5"/>
+          <path d="M2 14 Q8 8 14 2" stroke="#c9a84c" stroke-width="0.5" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="corner bl">
+        <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 26 L2 2 L26 2" stroke="#c9a84c" stroke-width="1.5"/>
+          <path d="M2 14 Q8 8 14 2" stroke="#c9a84c" stroke-width="0.5" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="corner br">
+        <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 26 L2 2 L26 2" stroke="#c9a84c" stroke-width="1.5"/>
+          <path d="M2 14 Q8 8 14 2" stroke="#c9a84c" stroke-width="0.5" opacity="0.5"/>
+        </svg>
+      </div>
+
+      <div class="cert-content">
+
+        <!-- LOGO -->
+        <div class="cert-logo-box">
+          <div class="logo-letters">CH</div>
+          <div class="logo-name">Dr. Chupeta</div>
+          <div class="logo-sub">Aesthetic Clinic</div>
+        </div>
+
+        <!-- Tagline -->
+        <div class="cert-tagline">Адже ти цього варта</div>
+
+        <!-- Divider -->
+        <div class="cert-divider">
+          <div class="cert-divider-line"></div>
+          <div class="cert-divider-gem">✦ ✦</div>
+          <div class="cert-divider-line"></div>
+        </div>
+
+        <!-- Main title -->
+        <div class="cert-title-gift">GIFT</div>
+        <div class="cert-title-certificate">CERTIFICATE</div>
+
+        <!-- Recipient -->
+        <div class="cert-recipient-label">для</div>
+        <div class="cert-recipient-name" id="cert-name">Тетяні</div>
+
+        <div class="cert-divider-slim"></div>
+
+        <!-- Amount -->
+        <div class="cert-service-label">На послугу / суму</div>
+        <div class="cert-amount-row">
+          <div class="cert-amount" id="cert-amount">2 000 грн</div>
+        </div>
+
+        <!-- Validity -->
+        <div class="cert-validity-label">Термін дії сертифікату 90 днів від дати</div>
+        <div class="cert-validity-row">
+          <div class="cert-date" id="cert-date">12.02.2025</div>
+        </div>
+
+        <!-- Contacts -->
+        <div class="cert-contacts">
+          <div class="cert-contact-item">
+            <svg class="cert-contact-icon" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.5">
+              <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.63A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z" transform="translate(1 1) scale(0.9)"/>
+            </svg>
+            +380679525764
+          </div>
+          <div class="cert-contact-item">
+            <svg class="cert-contact-icon" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.5">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+            cosmetolog_chupeta
+          </div>
+          <div class="cert-contact-item">
+            <svg class="cert-contact-icon" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.5">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+            chupeta_aesthetic.clinic
+          </div>
+        </div>
+
+      </div><!-- /cert-content -->
+    </div><!-- /certificate -->
+  </div><!-- /cert-scale-wrap -->
+</div><!-- /cert-wrap -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+  // Scale certificate preview to fit container
+  function scalePreview() {
+    const wrap = document.getElementById('scale-wrap');
+    const cert = document.getElementById('certificate');
+    const wrapW = wrap.offsetWidth;
+    const scale = wrapW / 700;
+    cert.style.transform = `scale(${scale})`;
+    cert.style.marginBottom = `${-(990 * (1 - scale))}px`;
+    wrap.style.height = `${990 * scale}px`;
+  }
+  scalePreview();
+  window.addEventListener('resize', scalePreview);
+
+  // Live update
+  document.getElementById('inp-name').addEventListener('input', e => {
+    document.getElementById('cert-name').textContent = e.target.value || ' ';
+  });
+  document.getElementById('inp-amount').addEventListener('input', e => {
+    document.getElementById('cert-amount').textContent = e.target.value || ' ';
+  });
+  document.getElementById('inp-date').addEventListener('input', e => {
+    document.getElementById('cert-date').textContent = e.target.value || ' ';
+  });
+
+  // Download at full 700×990 resolution
+  async function downloadCert() {
+    const btn = document.querySelector('.btn-download');
+    btn.textContent = 'Генерую...';
+    btn.disabled = true;
+
+    const cert = document.getElementById('certificate');
+
+    // Temporarily reset transform for capture
+    const prevTransform = cert.style.transform;
+    const prevMargin = cert.style.marginBottom;
+    const wrap = document.getElementById('scale-wrap');
+    const prevHeight = wrap.style.height;
+
+    cert.style.transform = 'scale(1)';
+    cert.style.marginBottom = '0';
+    wrap.style.height = '990px';
+    wrap.style.overflow = 'visible';
+
+    await new Promise(r => setTimeout(r, 100));
+
+    const canvas = await html2canvas(cert, {
+      width: 700,
+      height: 990,
+      scale: 2,
+      useCORS: true,
+      backgroundColor: '#1e1e1e',
+      logging: false
+    });
+
+    // Restore
+    cert.style.transform = prevTransform;
+    cert.style.marginBottom = prevMargin;
+    wrap.style.height = prevHeight;
+    wrap.style.overflow = 'hidden';
+
+    const name = document.getElementById('inp-name').value || 'certificate';
+    const link = document.createElement('a');
+    link.download = `certificate_${name}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+
+    btn.textContent = '⬇ Завантажити PNG';
+    btn.disabled = false;
+  }
+</script>
+</body>
+</html>
